@@ -1,0 +1,23 @@
+server:
+  http_listen_port: 9080
+
+positions:
+  filename: /tmp/positions.yaml
+
+clients:
+  - url: http://192.168.56.141:3100/loki/api/v1/push
+
+scrape_configs:
+
+  - job_name: springboot
+
+    static_configs:
+
+      - targets:
+          - localhost
+
+        labels:
+          job: springboot
+          host: appserver
+
+          __path__: /opt/logs/*.log
